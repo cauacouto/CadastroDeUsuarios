@@ -1,5 +1,6 @@
 package com.coutodev.CadatroDeUsuarios.domin;
 
+import com.coutodev.CadatroDeUsuarios.DTO.UsuarioDto;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -18,4 +19,8 @@ public class Usuarios {
     @Column(name = "email",unique = true)
     private String email;
     private String nome;
+
+
+
+
 }

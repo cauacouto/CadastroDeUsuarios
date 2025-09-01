@@ -1,5 +1,6 @@
 package com.coutodev.CadatroDeUsuarios.service;
 
+import com.coutodev.CadatroDeUsuarios.DTO.UsuarioDto;
 import com.coutodev.CadatroDeUsuarios.domin.Usuarios;
 import com.coutodev.CadatroDeUsuarios.repository.UsuariosRepository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -11,13 +12,14 @@ public class UsuariosService {
     @Autowired
     private UsuariosRepository repository;
 
-    public void SalvaUsuarios(Usuarios usuario){
+    public void SalvaUsuarios( UsuarioDto usuario){
         repository.saveAndFlush(usuario);
     }
 
 
     public Usuarios buscarPorEmail(String email)  {
-        return repository.findByEmail(email).orElseThrow(()-> new RuntimeException("email não encontrado"));
+        return repository.findByEmail(email).orElseThrow(
+                () -> new RuntimeException("email não encontrado"));
 
     }
 
